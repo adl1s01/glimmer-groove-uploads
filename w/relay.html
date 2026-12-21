@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
+<script>
+const f=new URLSearchParams(location.search).get('f');
+fetch('https://raw.githubusercontent.com/adl1s01/glimmer-groove-uploads/main/w/'+f+'?t='+Date.now()).then(r=>r.blob()).then(b=>{
+  (window.opener||parent).postMessage({relay:f,blob:b},'*'); document.body.textContent='sent '+b.size;
+}).catch(e=>{(window.opener||parent).postMessage({relay:f,err:String(e)},'*')});
+</script>
